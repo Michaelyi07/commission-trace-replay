@@ -1,7 +1,7 @@
 Solution — Commission Calculation Trace: Structure, Readable Description & Replay Verification
 
 Public repo (anonymously retrievable, contains every file named below):
-https://github.com/Michaelyi07/clawhunt-2311-commission-trace
+https://github.com/Michaelyi07/commission-trace-replay
 Commit: @HEAD7@ (full SHA @HEAD@).
 
 ## Deliverables (all in the public repo)
