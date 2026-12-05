@@ -21,21 +21,21 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 
 ## Acceptance criteria — verbatim requirement -> implementation -> real output
 
-AC1 "Executed replay on 20 fictional calculation samples; all results matched (test passed)"
+AC1 「对 20 个虚构计算样例执行 replay，结果全部一致（测试通过）」
 Implementation: fixtures/samples.json holds 20 fictional samples; trace_for_inputs() builds each trace; replay() re-derives every step from inputs + embedded version.rule_rows and compares field-by-field (step_no, kind, label, formula, input, output_cents), then result. Independent hand-calculated expectations (test_ac1_independent_hand_calculations) pin S01=12000, S03=235000, S11=5000, S16=77187 cents so replay is not self-proving. Per-person amounts sum exactly to the capped total; residual is always non-negative.
 Tests: test_ac1_twenty_samples_replay_all_matched, test_ac1_independent_hand_calculations, test_ac1_rules_space_coverage, test_replay_each_sample.
 Real output (verify_gates.py):
 [PASS] AC1 对 20 个虚构计算样例执行 replay，结果全部一致
        23 passed in 0.19s
 
-AC2 "After tampering with a segment amount in the trace, replay reported the divergent step (test passed)"
+AC2 「篡改 trace 中一个段金额后 replay 报告出差异步骤（测试通过）」
 Implementation: replay() walks steps in order and returns first_divergence{location, message, expected, actual}. Tampering a tier segment output is reported at steps[i].output_cents with the step number and label; tampering the first step, result block, content_hash, step_no, or any individual compared field is also located precisely. Unknown input keys and float cents are rejected by the privacy/type guards.
 Tests: test_ac2_tamper_segment_amount_reports_divergent_step, test_ac2_tamper_first_and_result_and_hash, test_ac2_tamper_every_compared_step_field, test_ac2_unknown_input_key_and_float_are_rejected, test_replay_effective_period_and_step_no.
 Real output (verify_gates.py):
 [PASS] AC2 篡改 trace 中一个段金额后 replay 报告出差异步骤
        5 passed in 0.10s
 
-AC3 "render_trace_text output matches the README sample text line by line (snapshot test passed)"
+AC3 「render_trace_text 输出与 README 样例文本逐行一致（快照测试通过）」
 Implementation: render_trace_text() emits one Chinese line per step with the formula inline. README.md contains the GOLDEN_START/GOLDEN_END block rendered from sample S02; test_ac3_render_matches_readme_line_by_line extracts that block and asserts line-by-line equality (count + content), and test_ac3_one_line_per_step asserts exactly one line per step.
 Tests: test_ac3_render_matches_readme_line_by_line, test_ac3_one_line_per_step.
 Real output (verify_gates.py):
@@ -64,5 +64,5 @@ ALL GATES: PASS
 
 ## Scope and boundaries
 
-Covered: trace JSON Schema, generator, render_trace_text, replay with first-divergence reporting, 20 sample fixtures, snapshot + tamper + privacy tests, README walkthrough. All amounts are integer cents. Only participating staff_id and role appear in traces; an input-key whitelist rejects any other field. Configuration/secrets: none needed for this ticket; no third-party SDK introduced. Dependencies on other tickets are stubbed via the local fixture rule table, with integration points documented in README.
+Covered: trace JSON Schema, generator, render_trace_text, replay with first-divergence reporting, 20 sample fixtures, snapshot + tamper + privacy tests, README walkthrough. All amounts are integer cents. Only participating staff_id and role appear in traces; an input-key whitelist rejects any other field. Configuration/secrets: none needed for this order; no third-party SDK introduced. Dependencies on other orders are stubbed via the local fixture rule table, with integration points documented in README.
 Excluded: the commission rule engine itself, statement workflow, and UI rendering. One revision round included. All data is fictional; no client name or real personal/enterprise information appears.
