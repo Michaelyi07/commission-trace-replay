@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/commission-trace.schema.json",
+  "title": "Commission Calculation Trace",
+  "description": "Self-contained, replayable trace of one commission calculation. All monetary values are integer cents.",
+  "type": "object",
+  "required": ["engine_version", "schema_version", "inputs", "version", "match", "steps", "result"],
+  "additionalProperties": false,
+  "properties": {
+    "engine_version": {"type": "string"},
+    "schema_version": {"type": "string"},
+    "inputs": {
+      "type": "object",
+      "required": ["payment_id", "receipt_date", "actual_amount_received_cents", "excluded_payments", "contract_signing_date", "transaction_type", "membership_tier", "space_type", "lease_term_months", "lead_source", "discount_rate_bp", "cumulative_amount_prior_month_cents", "total_accrued_under_contract_cents", "participants"],
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {"type": "string"},
+        "receipt_date": {"type": "string"},
+        "actual_amount_received_cents": {"type": "integer", "minimum": 0},
+        "excluded_payments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["reason", "amount_cents"],
+            "additionalProperties": false,
+            "properties": {
+              "reason": {"type": "string"},
+              "amount_cents": {"type": "integer"}
+            }
+          }
+        },
+        "contract_signing_date": {"type": "string"},
+        "transaction_type": {"type": "string"},
+        "membership_tier": {"type": "string"},
+        "space_type": {"type": "string"},
+        "lease_term_months": {"type": "integer", "minimum": 0},
+        "lead_source": {"type": "string"},
+        "discount_rate_bp": {"type": "integer", "minimum": 0},
+        "cumulative_amount_prior_month_cents": {"type": "integer", "minimum": 0},
+        "total_accrued_under_contract_cents": {"type": "integer", "minimum": 0},
+        "participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["staff_id", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "staff_id": {"type": "string"},
+              "role": {"type": "string", "enum": ["owner", "assist"]}
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["rules_table_name", "version_number", "effective_from", "effective_to", "content_hash", "rule_rows"],
+      "additionalProperties": false,
+      "properties": {
+        "rules_table_name": {"type": "string"},
+        "version_number": {"type": "string"},
+        "effective_from": {"type": "string"},
+        "effective_to": {"type": "string"},
+        "content_hash": {"type": "string", "minLength": 64},
+        "rule_rows": {"type": "array", "minItems": 1}
+      }
+    },
+    "match": {
+      "type": "object",
+      "required": ["hit_rule_code", "hit_rule_summary", "non_hit_rows"],
+      "additionalProperties": false,
+      "properties": {
+        "hit_rule_code": {"type": "string"},
+        "hit_rule_summary": {"type": "string"},
+        "non_hit_rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["step_no", "kind", "label", "formula", "input", "output_cents"],
+        "additionalProperties": false,
+        "properties": {
+          "step_no": {"type": "integer", "minimum": 1},
+          "kind": {"type": "string", "enum": ["base", "tier_segment", "discount", "cap", "allocation", "residual"]},
+          "label": {"type": "string"},
+          "formula": {"type": "string"},
+          "input": {"type": "object"},
+          "output_cents": {"type": "integer"}
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["per_person", "total_cents"],
+      "additionalProperties": false,
+      "properties": {
+        "per_person": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["staff_id", "role", "amount_cents"],
+            "additionalProperties": false,
+            "properties": {
+              "staff_id": {"type": "string"},
+              "role": {"type": "string", "enum": ["owner", "assist"]},
+              "amount_cents": {"type": "integer"}
+            }
+          }
+        },
+        "total_cents": {"type": "integer"}
+      }
+    }
+  }
+}

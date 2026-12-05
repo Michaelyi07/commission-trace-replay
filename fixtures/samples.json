@@ -1,0 +1,272 @@
+[
+  {
+    "id": "S01",
+    "case": "新签银卡·单段阶梯·无排除款项",
+    "inputs": {
+      "payment_id": "PAY-FICT-0001", "receipt_date": "2026-01-12",
+      "actual_amount_received_cents": 400000, "excluded_payments": [],
+      "contract_signing_date": "2026-01-02", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A001", "role": "owner"}, {"staff_id": "SF-A002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S02",
+    "case": "新签银卡·双段阶梯·单笔排除款项",
+    "inputs": {
+      "payment_id": "PAY-FICT-0002", "receipt_date": "2026-01-25",
+      "actual_amount_received_cents": 1200000,
+      "excluded_payments": [{"reason": "refund_deposit", "amount_cents": 20000}],
+      "contract_signing_date": "2026-01-18", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 24,
+      "lead_source": "direct", "discount_rate_bp": 500,
+      "cumulative_amount_prior_month_cents": 100000, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A001", "role": "owner"}, {"staff_id": "SF-A002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S03",
+    "case": "新签铂金·三段阶梯·大额",
+    "inputs": {
+      "payment_id": "PAY-FICT-0003", "receipt_date": "2026-02-06",
+      "actual_amount_received_cents": 4200000, "excluded_payments": [],
+      "contract_signing_date": "2026-01-29", "transaction_type": "new",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 36,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-B001", "role": "owner"}, {"staff_id": "SF-B002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S04",
+    "case": "新签铂金·双段阶梯·折扣 10%",
+    "inputs": {
+      "payment_id": "PAY-FICT-0004", "receipt_date": "2026-02-14",
+      "actual_amount_received_cents": 2000000,
+      "excluded_payments": [{"reason": "non_commissionable_fee", "amount_cents": 50000}],
+      "contract_signing_date": "2026-02-01", "transaction_type": "new",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 18,
+      "lead_source": "channel", "discount_rate_bp": 1000,
+      "cumulative_amount_prior_month_cents": 200000, "total_accrued_under_contract_cents": 100000,
+      "participants": [{"staff_id": "SF-B001", "role": "owner"}, {"staff_id": "SF-B003", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S05",
+    "case": "续约金卡·单段·租期正好 12 个月",
+    "inputs": {
+      "payment_id": "PAY-FICT-0005", "receipt_date": "2026-03-03",
+      "actual_amount_received_cents": 700000, "excluded_payments": [],
+      "contract_signing_date": "2026-02-28", "transaction_type": "renewal",
+      "membership_tier": "gold", "space_type": "office", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-C001", "role": "owner"}, {"staff_id": "SF-C002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S06",
+    "case": "续约金卡·双段·合同封顶削减",
+    "inputs": {
+      "payment_id": "PAY-FICT-0006", "receipt_date": "2026-03-11",
+      "actual_amount_received_cents": 3000000, "excluded_payments": [],
+      "contract_signing_date": "2026-03-01", "transaction_type": "renewal",
+      "membership_tier": "gold", "space_type": "office", "lease_term_months": 24,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 280000,
+      "participants": [{"staff_id": "SF-C001", "role": "owner"}, {"staff_id": "SF-C002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S07",
+    "case": "续约铂金转介绍·五五分配",
+    "inputs": {
+      "payment_id": "PAY-FICT-0007", "receipt_date": "2026-03-20",
+      "actual_amount_received_cents": 2500000, "excluded_payments": [],
+      "contract_signing_date": "2026-03-10", "transaction_type": "renewal",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 24,
+      "lead_source": "referral", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-D001", "role": "owner"}, {"staff_id": "SF-D002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S08",
+    "case": "通用兜底·非标准空间类型",
+    "inputs": {
+      "payment_id": "PAY-FICT-0008", "receipt_date": "2026-04-02",
+      "actual_amount_received_cents": 900000, "excluded_payments": [],
+      "contract_signing_date": "2026-03-25", "transaction_type": "new",
+      "membership_tier": "gold", "space_type": "lounge", "lease_term_months": 6,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-E001", "role": "owner"}, {"staff_id": "SF-E002", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S09",
+    "case": "新签银卡·零折扣系数",
+    "inputs": {
+      "payment_id": "PAY-FICT-0009", "receipt_date": "2026-04-09",
+      "actual_amount_received_cents": 1500000, "excluded_payments": [],
+      "contract_signing_date": "2026-04-01", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 300000, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A003", "role": "owner"}, {"staff_id": "SF-A004", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S10",
+    "case": "新签银卡·高折扣 30%",
+    "inputs": {
+      "payment_id": "PAY-FICT-0010", "receipt_date": "2026-04-17",
+      "actual_amount_received_cents": 1800000, "excluded_payments": [],
+      "contract_signing_date": "2026-04-10", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 3000,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A003", "role": "owner"}, {"staff_id": "SF-A004", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S11",
+    "case": "续约金卡·当月累计触发月度封顶",
+    "inputs": {
+      "payment_id": "PAY-FICT-0011", "receipt_date": "2026-05-06",
+      "actual_amount_received_cents": 2500000, "excluded_payments": [],
+      "contract_signing_date": "2026-04-28", "transaction_type": "renewal",
+      "membership_tier": "gold", "space_type": "office", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 195000, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-C003", "role": "owner"}, {"staff_id": "SF-C004", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S12",
+    "case": "新签铂金·合同与月度双封顶",
+    "inputs": {
+      "payment_id": "PAY-FICT-0012", "receipt_date": "2026-05-15",
+      "actual_amount_received_cents": 5000000, "excluded_payments": [],
+      "contract_signing_date": "2026-05-01", "transaction_type": "new",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 12,
+      "lead_source": "referral", "discount_rate_bp": 500,
+      "cumulative_amount_prior_month_cents": 480000, "total_accrued_under_contract_cents": 550000,
+      "participants": [{"staff_id": "SF-B005", "role": "owner"}, {"staff_id": "SF-B006", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S13",
+    "case": "奇数金额·owner/assist 分配产生尾差",
+    "inputs": {
+      "payment_id": "PAY-FICT-0013", "receipt_date": "2026-06-03",
+      "actual_amount_received_cents": 1000001, "excluded_payments": [],
+      "contract_signing_date": "2026-05-26", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A005", "role": "owner"}, {"staff_id": "SF-A006", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S14",
+    "case": "单一参与人·全部尾差归 owner",
+    "inputs": {
+      "payment_id": "PAY-FICT-0014", "receipt_date": "2026-06-11",
+      "actual_amount_received_cents": 777777, "excluded_payments": [],
+      "contract_signing_date": "2026-06-01", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A007", "role": "owner"}]
+    }
+  },
+  {
+    "id": "S15",
+    "case": "三名参与人·owner 与两名 assist",
+    "inputs": {
+      "payment_id": "PAY-FICT-0015", "receipt_date": "2026-06-20",
+      "actual_amount_received_cents": 3333333,
+      "excluded_payments": [{"reason": "tax_withheld", "amount_cents": 33333}],
+      "contract_signing_date": "2026-06-10", "transaction_type": "new",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 24,
+      "lead_source": "channel", "discount_rate_bp": 1000,
+      "cumulative_amount_prior_month_cents": 100000, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-B007", "role": "owner"}, {"staff_id": "SF-B008", "role": "assist"}, {"staff_id": "SF-B009", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S16",
+    "case": "多笔排除款项·含追回前期多付",
+    "inputs": {
+      "payment_id": "PAY-FICT-0016", "receipt_date": "2026-07-04",
+      "actual_amount_received_cents": 2000000,
+      "excluded_payments": [
+        {"reason": "refund_deposit", "amount_cents": 100000},
+        {"reason": "clawback_prior_overpayment", "amount_cents": 50000},
+        {"reason": "non_commissionable_fee", "amount_cents": 25000}
+      ],
+      "contract_signing_date": "2026-06-25", "transaction_type": "new",
+      "membership_tier": "silver", "space_type": "booth", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 500,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-A008", "role": "owner"}, {"staff_id": "SF-A009", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S17",
+    "case": "续约转介绍·双段·折扣·双封顶",
+    "inputs": {
+      "payment_id": "PAY-FICT-0017", "receipt_date": "2026-07-13",
+      "actual_amount_received_cents": 3800000,
+      "excluded_payments": [{"reason": "refund_deposit", "amount_cents": 80000}],
+      "contract_signing_date": "2026-07-01", "transaction_type": "renewal",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 36,
+      "lead_source": "referral", "discount_rate_bp": 1500,
+      "cumulative_amount_prior_month_cents": 350000, "total_accrued_under_contract_cents": 200000,
+      "participants": [{"staff_id": "SF-D003", "role": "owner"}, {"staff_id": "SF-D004", "role": "assist"}]
+    }
+  },
+  {
+    "id": "S18",
+    "case": "通用兜底·短租期·单参与人",
+    "inputs": {
+      "payment_id": "PAY-FICT-0018", "receipt_date": "2026-07-22",
+      "actual_amount_received_cents": 700001, "excluded_payments": [],
+      "contract_signing_date": "2026-07-15", "transaction_type": "new",
+      "membership_tier": "gold", "space_type": "lounge", "lease_term_months": 1,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-E003", "role": "owner"}]
+    }
+  },
+  {
+    "id": "S19",
+    "case": "新签铂金·大额单参与人·尾差",
+    "inputs": {
+      "payment_id": "PAY-FICT-0019", "receipt_date": "2026-08-05",
+      "actual_amount_received_cents": 6200000, "excluded_payments": [],
+      "contract_signing_date": "2026-07-28", "transaction_type": "new",
+      "membership_tier": "platinum", "space_type": "suite", "lease_term_months": 24,
+      "lead_source": "direct", "discount_rate_bp": 0,
+      "cumulative_amount_prior_month_cents": 0, "total_accrued_under_contract_cents": 0,
+      "participants": [{"staff_id": "SF-B010", "role": "owner"}]
+    }
+  },
+  {
+    "id": "S20",
+    "case": "续约金卡·奇数金额·尾差·三人分配",
+    "inputs": {
+      "payment_id": "PAY-FICT-0020", "receipt_date": "2026-08-14",
+      "actual_amount_received_cents": 1111111,
+      "excluded_payments": [{"reason": "refund_deposit", "amount_cents": 11111}],
+      "contract_signing_date": "2026-08-01", "transaction_type": "renewal",
+      "membership_tier": "gold", "space_type": "office", "lease_term_months": 12,
+      "lead_source": "direct", "discount_rate_bp": 700,
+      "cumulative_amount_prior_month_cents": 50000, "total_accrued_under_contract_cents": 30000,
+      "participants": [{"staff_id": "SF-C005", "role": "owner"}, {"staff_id": "SF-C006", "role": "assist"}, {"staff_id": "SF-C007", "role": "assist"}]
+    }
+  }
+]
